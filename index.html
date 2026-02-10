@@ -19,11 +19,41 @@
       line-height: 1.6;
     }
 
+    /* Scroll progress bar */
+    #progressBar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #e50914;
+      width: 0%;
+      z-index: 9999;
+    }
+
     header {
       background: linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.6));
       padding: 60px 20px;
       text-align: center;
       border-bottom: 2px solid #e50914;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Floating avatar */
+    .floating-img {
+      position: absolute;
+      right: 40px;
+      top: 40px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid #e50914;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
     }
 
     header h1 {
@@ -123,20 +153,25 @@
     }
 
     @media (max-width: 600px) {
-      header h1 {
-        font-size: 2rem;
+      .floating-img {
+        position: static;
+        margin-top: 20px;
       }
 
-      h2 {
-        font-size: 1.5rem;
-      }
+      header h1 { font-size: 2rem; }
+      h2 { font-size: 1.5rem; }
     }
   </style>
 </head>
 
 <body>
 
+  <!-- Scroll Progress Bar -->
+  <div id="progressBar"></div>
+
   <header>
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="floating-img" alt="avatar" />
+
     <h1>Mayalur Vanyusha</h1>
     <p>Student | B.Tech CSE</p>
 
@@ -213,6 +248,45 @@
   <footer>
     <p>© 2026 Mayalur Vanyusha. All rights reserved.</p>
   </footer>
+
+  <!-- Simple Scoring Test Section -->
+  <section id="test">
+    <h2>Quick Skill Test</h2>
+    <div class="card">
+      <p>Answer this simple question:</p>
+      <p><strong>Which language is used to style web pages?</strong></p>
+
+      <button class="btn" onclick="checkAnswer('html')">HTML</button>
+      <button class="btn" onclick="checkAnswer('css')">CSS</button>
+      <button class="btn" onclick="checkAnswer('java')">Java</button>
+
+      <p id="result" style="margin-top:15px;font-weight:bold;"></p>
+    </div>
+  </section>
+
+  <script>
+    // Quiz scoring logic
+    function checkAnswer(ans) {
+      const result = document.getElementById('result');
+      if (ans === 'css') {
+        result.textContent = '✅ Correct! Your score: 1/1';
+        result.style.color = '#00ff88';
+      } else {
+        result.textContent = '❌ Wrong answer. Your score: 0/1';
+        result.style.color = '#ff4c4c';
+      }
+    }
+  </script>
+
+  <script>
+    // Scroll progress bar logic
+    window.onscroll = function () {
+      let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      let scrolled = (winScroll / height) * 100;
+      document.getElementById("progressBar").style.width = scrolled + "%";
+    };
+  </script>
 
 </body>
 </html>
